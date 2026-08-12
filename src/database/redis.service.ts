@@ -12,6 +12,11 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
     this.redisClient = new Redis({
       host: this.configService.get<string>('REDIS_HOST', 'localhost'),
       port: this.configService.get<number>('REDIS_PORT', 6379),
+      maxRetriesPerRequest: null,
+    });
+    this.redisClient.on('error', (error) => {
+      // Catch error to prevent unhandled rejection crashes when Redis is down
+      // Health check will report this separately
     });
   }
 

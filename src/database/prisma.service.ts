@@ -7,7 +7,11 @@ export class PrismaService
   implements OnModuleInit, OnModuleDestroy
 {
   async onModuleInit() {
-    await this.$connect();
+    try {
+      await this.$connect();
+    } catch (error) {
+      console.warn('Prisma failed to connect on initialization. Health checks will report database down.', error);
+    }
   }
 
   async onModuleDestroy() {
